@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ChrisTalks — African Lens. Global Mind.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:   #080808;
+    --dark:    #101010;
+    --card:    #141414;
+    --border:  #222222;
+    --gold:    #C9A84C;
+    --gold2:   #E8CC7A;
+    --cream:   #F5EDD8;
+    --grey:    #888888;
+    --lgrey:   #BBBBBB;
+    --white:   #F8F4EC;
+    --teal:    #0D7377;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  .cursor.expand { width: 18px; height: 18px; }
+  .cursor-ring.expand { width: 56px; height: 56px; opacity: 0.2; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.98) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(13,115,119,0.04) 0%, transparent 60%),
+      var(--black);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+    color: transparent;
+  }
+
+  .hero-sub {
+    max-width: 540px;
+    font-size: 13px;
+    color: var(--lgrey);
+    margin-top: 32px;
+    line-height: 1.8;
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.6s;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-top: 44px;
+    position: relative; z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.8s;
+  }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold2);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.25); }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 16px 36px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; right: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--grey); writing-mode: vertical-rl;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.2s;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 14px 0;
+    background: var(--dark);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-item {
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 0 48px;
+    display: flex; align-items: center; gap: 48px;
+    flex-shrink: 0;
+  }
+  .marquee-item .dot {
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--dark); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 15px;
+    color: var(--lgrey);
+    line-height: 1.9;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+  .about-body p + p { margin-top: 22px; }
+  .about-body strong { color: var(--white); font-weight: 600; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .stat-box:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ── PILLARS ── */
+  #pillars { background: var(--black); }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 44px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .pillar-card:hover::before { transform: scaleX(1); }
+  .pillar-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+    background: var(--dark);
+  }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .pillar-card:hover .pillar-num { color: rgba(201,168,76,0.25); }
+  .pillar-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .pillar-desc {
+    font-size: 12px;
+    color: var(--grey);
+    line-height: 1.75;
+  }
+  .pillar-tag {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 12px;
+  }
+
+  /* ── SERVICES / PACKAGES ── */
+  #packages { background: var(--dark); }
+  .packages-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .packages-note {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.8;
+    align-self: end;
+  }
+
+  .pkg-tabs {
+    display: flex; gap: 2px; margin-bottom: 40px;
+  }
+  .pkg-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pkg-tab.active {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+  .pkg-tab:hover:not(.active) {
+    border-color: rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+
+  .pkg-panel { display: none; }
+  .pkg-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+  .pkg-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 44px 36px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pkg-card.featured {
+    background: var(--black);
+    border-color: var(--gold);
+  }
+  .pkg-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .pkg-card:hover:not(.featured) {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+  .pkg-card.featured:hover { transform: translateY(-4px); }
+
+  .pkg-tier {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .pkg-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pkg-price-note {
+    font-size: 10px;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+  }
+  .pkg-divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin-bottom: 28px;
+  }
+  .pkg-features { list-style: none; }
+  .pkg-features li {
+    font-size: 12px;
+    color: var(--lgrey);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.6;
+  }
+  .pkg-features li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pkg-cta {
+    display: block;
+    margin-top: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .pkg-cta-outline {
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+  .pkg-cta-outline:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+  .pkg-cta-filled {
+    background: var(--gold);
+    color: var(--black);
+  }
+  .pkg-cta-filled:hover { background: var(--gold2); }
+
+  /* ── WRITING SERVICES TABLE ── */
+  #writing { background: var(--black); }
+  .services-table {
+    width: 100%; border-collapse: collapse;
+    margin-top: 64px;
+  }
+  .services-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--gold);
+    background: var(--card);
+  }
+  .services-table td {
+    padding: 20px 24px;
+    font-size: 12px;
+    color: var(--lgrey);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    transition: background 0.2s;
+  }
+  .services-table tr:hover td { background: var(--card); }
+  .services-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--white);
+  }
+  .services-table td.price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  .services-table td.turn {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+  }
+  .service-badge {
+    display: inline-block;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── DESIGN ADDONS ── */
+  #design { background: var(--dark); }
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .design-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .design-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .design-card:hover::after { transform: scaleX(1); }
+  .design-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-3px);
+  }
+  .design-icon {
+    font-size: 28px; margin-bottom: 20px;
+    display: block;
+  }
+  .design-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .design-desc {
+    font-size: 11px;
+    color: var(--grey);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .design-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  /* ── TESTIMONIAL / POSITIONING ── */
+  #positioning { background: var(--black); }
+  .positioning-wrap {
+    max-width: 900px; margin: 0 auto;
+    text-align: center;
+    padding-top: 20px;
+  }
+  .pos-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 48px;
+  }
+  .pos-quote em { font-style: italic; color: var(--gold); }
+
+  .pos-pillars {
+    display: flex; gap: 2px;
+    margin: 60px 0;
+  }
+  .pos-pill {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .pos-pill:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .pos-pill-icon { font-size: 22px; margin-bottom: 12px; display: block; }
+  .pos-pill-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lgrey);
+  }
+
+  /* ── CTA / CONTACT ── */
+  #contact {
+    background: var(--dark);
+    text-align: center;
+    padding: 120px 48px;
+  }
+  .contact-inner { max-width: 720px; margin: 0 auto; }
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .contact-label::before, .contact-label::after {
+    content: ''; display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+  .contact-title em { color: var(--gold); font-style: italic; }
+  .contact-body {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 52px;
+    max-width: 540px;
+    margin-left: auto; margin-right: auto;
+  }
+  .contact-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 52px;
+  }
+
+  .contact-links {
+    display: flex; gap: 32px; justify-content: center;
+    font-size: 11px; letter-spacing: 0.1em;
+  }
+  .contact-links a {
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-links a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .footer-logo span { color: var(--grey); }
+  .footer-note {
+    font-size: 10px;
+    color: var(--grey);
+    letter-spacing: 0.08em;
+  }
+  .footer-note span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero { padding: 0 24px 70px; }
+    section { padding: 72px 24px; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .packages-intro { grid-template-columns: 1fr; gap: 24px; }
+    .pkg-panel.active { grid-template-columns: 1fr; }
+    .design-grid { grid-template-columns: 1fr 1fr; }
+    .pos-pillars { flex-wrap: wrap; }
+    .pos-pill { flex: 1 1 calc(50% - 2px); }
+
+    footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+    .hero-scroll { display: none; }
+  }
+
+  @media (max-width: 580px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .design-grid { grid-template-columns: 1fr; }
+    .services-table th:nth-child(3),
+    .services-table td:nth-child(3) { display: none; }
+
+    #contact { padding: 80px 24px; }
+    .contact-actions { flex-direction: column; align-items: center; }
+  }
+
+  /* Mobile nav menu */
+  .mobile-menu {
+    position: fixed; inset: 0;
+    background: rgba(8,8,8,0.98);
+    z-index: 600;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 36px;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.77,0,0.175,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu-close {
+    position: absolute; top: 22px; right: 24px;
+    font-size: 28px; color: var(--gold);
+    cursor: pointer; line-height: 1;
+    background: none; border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#pillars" onclick="closeMobileMenu()">Pillars</a>
+  <a href="#packages" onclick="closeMobileMenu()">Packages</a>
+  <a href="#writing" onclick="closeMobileMenu()">Writing</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Chris</span>Talks</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Pillars</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Work With Me</a>
+  <div class="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-label">African Lens &nbsp;·&nbsp; Global Mind &nbsp;·&nbsp; Written with Precision</div>
+
+  <h1 class="hero-title">
+    Chris<em>Talks</em><br/>
+    <span class="outline">Stories that</span><br/>
+    <em>move</em> brands.
+  </h1>
+
+  <p class="hero-sub">
+    I write African history, global ideas, and tech narratives that make curious people stop scrolling —
+    and give brands the kind of content AI alone cannot replicate.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#packages">
+      <span>View Packages</span>
+      <span>→</span>
+    </a>
+    <a class="btn-secondary" href="#contact">Enquire Now</a>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      African History <span class="dot"></span> Global Thinker <span class="dot"></span>
+      Brand Storytelling <span class="dot"></span> AI & Tech <span class="dot"></span>
+      X Influence <span class="dot"></span> Blog Writing <span class="dot"></span>
+      Visual Design <span class="dot"></span> ChrisTalks
+    </div>
+    <div class="marquee-item">
+      African History <span class="dot"></span> Global Thinker <span class="dot"></span>
+      Brand Storytelling <span class="dot"></span> AI & Tech <span class="dot"></span>
+      X Influence <span class="dot"></span> Blog Writing <span class="dot"></span>
+      Visual Design <span class="dot"></span> ChrisTalks
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag reveal">Who I Am</div>
+  <h2 class="section-title reveal">Thinker.<br/><em>Publisher.</em> Writer.</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>
+        I'm <strong>Chris</strong> — a writer, researcher, and brand storyteller operating under
+        <strong>ChrisTalks</strong>. I write at the intersection of <strong>African history</strong>,
+        world events, and the tech ideas reshaping our era — with a perspective that is sharp,
+        culturally grounded, and built to make people think.
+      </p>
+      <p>
+        Most brands have good products and no story. I fix that. Through long-form articles,
+        X threads, and brand narratives, I translate what your brand does into language that
+        resonates, educates, and converts — without sounding like AI wrote it.
+      </p>
+      <p>
+        I also carry a graphic design background under <strong>CHRISVISION</strong> — meaning
+        I can write your story <em>and</em> design the visual that carries it. That combination
+        is rarer than you think, and more powerful than either alone.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Content Pillars</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Service Categories</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">$80</div>
+        <div class="stat-label">Starts From</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2x</div>
+        <div class="stat-label">Writer + Designer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="section-tag reveal">What I Write About</div>
+  <h2 class="section-title reveal">Four <em>Pillars.</em><br/>One Voice.</h2>
+  <div class="pillars-grid">
+    <div class="pillar-card reveal">
+      <div class="pillar-num">01</div>
+      <div class="pillar-name">African History & Stories</div>
+      <p class="pillar-desc">Untold stories. Forgotten figures. Civilisations that shaped continents.
+        The narratives that mainstream media skips — told with the depth they deserve.</p>
+      <span class="pillar-tag">Signature Pillar</span>
+    </div>
+    <div class="pillar-card reveal">
+      <div class="pillar-num">02</div>
+      <div class="pillar-name">World History & Events</div>
+      <p class="pillar-desc">Wars, turning points, human decisions that shaped nations.
+        Connecting the past to the present in ways that shift how your audience sees the world.</p>
+      <span class="pillar-tag">Global Lens</span>
+    </div>
+    <div class="pillar-card reveal">
+      <div class="pillar-num">03</div>
+      <div class="pillar-name">Tech & AI Evolution</div>
+      <p class="pillar-desc">How AI is reshaping the world — and what it means for Africa specifically.
+        Predictions, observations, and ideas that attract serious tech brands.</p>
+      <span class="pillar-tag">Brand Magnet</span>
+    </div>
+    <div class="pillar-card reveal">
+      <div class="pillar-num">04</div>
+      <div class="pillar-name">Brand Storytelling</div>
+      <p class="pillar-desc">Behind-the-scenes on the craft of writing and why great brands
+        communicate with story. Your silent invitation to work with ChrisTalks.</p>
+      <span class="pillar-tag">Client Pillar</span>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="packages-intro">
+    <div>
+      <div class="section-tag reveal">Packages</div>
+      <h2 class="section-title reveal">Brand <em>Influence</em><br/>& Retainers</h2>
+    </div>
+    <p class="packages-note reveal">
+      Every package is written in the authentic ChrisTalks voice. Brands stay credible.
+      Audiences stay engaged. All prices in USD. Retainers billed monthly, 50% upfront.
+    </p>
+  </div>
+
+  <div class="pkg-tabs reveal">
+    <div class="pkg-tab active" onclick="switchTab('influence', this)">Page Influence</div>
+    <div class="pkg-tab" onclick="switchTab('retainer', this)">Monthly Retainer</div>
+  </div>
+
+  <!-- Influence Panel -->
+  <div class="pkg-panel active" id="panel-influence">
+    <div class="pkg-card reveal">
+      <div class="pkg-tier">Starter</div>
+      <div class="pkg-name">Single Mention</div>
+      <div class="pkg-price">$80</div>
+      <div class="pkg-price-note">per placement</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>1 sponsored tweet or thread mention</li>
+        <li>Written in ChrisTalks voice</li>
+        <li>Brand tag + link included</li>
+        <li>1 revision round</li>
+        <li>Delivered within 48 hours</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started →</a>
+    </div>
+    <div class="pkg-card featured reveal">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-tier">Visibility</div>
+      <div class="pkg-name">Campaign</div>
+      <div class="pkg-price">$180</div>
+      <div class="pkg-price-note">per campaign (2 weeks)</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>3 sponsored posts over 2 weeks</li>
+        <li>1 dedicated brand thread (8–12 tweets)</li>
+        <li>Story-driven angle — not ad copy</li>
+        <li>Brand tag + CTA link on every post</li>
+        <li>2 revision rounds</li>
+        <li>Performance summary after campaign</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-filled">Get Started →</a>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-tier">Authority</div>
+      <div class="pkg-name">Full Presence</div>
+      <div class="pkg-price">$380</div>
+      <div class="pkg-price-note">per month</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>6 sponsored posts per month</li>
+        <li>2 long-form brand threads</li>
+        <li>1 brand feature essay (pinned 7 days)</li>
+        <li>Brand woven into relevant content</li>
+        <li>Audience engagement monitoring</li>
+        <li>Monthly report + strategy call</li>
+        <li>Design asset per post (included)</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started →</a>
+    </div>
+  </div>
+
+  <!-- Retainer Panel -->
+  <div class="pkg-panel" id="panel-retainer">
+    <div class="pkg-card reveal">
+      <div class="pkg-tier">Essentials</div>
+      <div class="pkg-name">Foundation</div>
+      <div class="pkg-price">$350</div>
+      <div class="pkg-price-note">per month</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>2 blog posts (500–800 words each)</li>
+        <li>4 X threads written for your account</li>
+        <li>1 brand story post on ChrisTalks page</li>
+        <li>Monthly content strategy note</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started →</a>
+    </div>
+    <div class="pkg-card featured reveal">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-tier">Growth</div>
+      <div class="pkg-name">Momentum</div>
+      <div class="pkg-price">$650</div>
+      <div class="pkg-price-note">per month</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>4 blog posts or 2 long-form articles</li>
+        <li>6 X threads for your account</li>
+        <li>2 sponsored posts on ChrisTalks page</li>
+        <li>1 newsletter issue per month</li>
+        <li>Basic SEO guidance per piece</li>
+        <li>Priority 48-hr turnaround</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-filled">Get Started →</a>
+    </div>
+    <div class="pkg-card reveal">
+      <div class="pkg-tier">Authority</div>
+      <div class="pkg-name">Full Partner</div>
+      <div class="pkg-price">$1,200</div>
+      <div class="pkg-price-note">per month · 1 brand slot only</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">
+        <li>8 pieces/month (articles & posts)</li>
+        <li>4 sponsored posts on ChrisTalks page</li>
+        <li>1 premium essay or brand manifesto</li>
+        <li>Full X content calendar (12 posts)</li>
+        <li>1 newsletter issue</li>
+        <li>Monthly strategy + performance call</li>
+        <li>Design add-on for 4 pieces included</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get Started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING SERVICES -->
+<section id="writing">
+  <div class="section-tag reveal">Writing Services</div>
+  <h2 class="section-title reveal">Standalone <em>Pieces</em><br/>for Your Brand</h2>
+  <table class="services-table reveal">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>What You Get</th>
+        <th>Turnaround</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Blog Post <span class="service-badge">500–800w</span></td>
+        <td>SEO-friendly post for your brand blog. Researched, original, on-brand voice.</td>
+        <td class="turn">3–4 days</td>
+        <td class="price">$120</td>
+      </tr>
+      <tr>
+        <td>Long-Form Article <span class="service-badge">1,000–1,500w</span></td>
+        <td>Thought leadership, industry insight, or brand narrative. Deep-dive quality.</td>
+        <td class="turn">5–6 days</td>
+        <td class="price">$220</td>
+      </tr>
+      <tr>
+        <td>Premium Essay <span class="service-badge">2,000w+</span></td>
+        <td>Executive byline, white paper style, or brand manifesto. Research-backed.</td>
+        <td class="turn">7–10 days</td>
+        <td class="price">$380</td>
+      </tr>
+      <tr>
+        <td>X Thread <span class="service-badge">8–15 tweets</span></td>
+        <td>Viral-structured thread for your brand's X account. Strategic hooks included.</td>
+        <td class="turn">2–3 days</td>
+        <td class="price">$90</td>
+      </tr>
+      <tr>
+        <td>Newsletter Issue <span class="service-badge">400–600w</span></td>
+        <td>One issue for your brand newsletter. Conversational, story-led, engaging.</td>
+        <td class="turn">3–4 days</td>
+        <td class="price">$100</td>
+      </tr>
+      <tr>
+        <td>Brand Story / About Page</td>
+        <td>One-time brand origin narrative. Written to connect emotionally with your audience.</td>
+        <td class="turn">4–5 days</td>
+        <td class="price">$160</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- DESIGN ADD-ONS -->
+<section id="design">
+  <div class="section-tag reveal">CHRISVISION</div>
+  <h2 class="section-title reveal">Design <em>Add-Ons</em></h2>
+  <div class="design-grid">
+    <div class="design-card reveal">
+      <span class="design-icon">🎨</span>
+      <div class="design-name">Post Graphic</div>
+      <p class="design-desc">1 branded social media graphic per post. X and Instagram-ready. Consistent with your brand colours and voice.</p>
+      <div class="design-price">$25 <small style="font-size:14px;color:var(--grey)">/ post</small></div>
+    </div>
+    <div class="design-card reveal">
+      <span class="design-icon">📰</span>
+      <div class="design-name">Article Header</div>
+      <p class="design-desc">Custom editorial-style banner for blog posts or newsletters. Designed to command attention at scroll speed.</p>
+      <div class="design-price">$35 <small style="font-size:14px;color:var(--grey)">/ piece</small></div>
+    </div>
+    <div class="design-card reveal">
+      <span class="design-icon">🧵</span>
+      <div class="design-name">Thread Visual Kit</div>
+      <p class="design-desc">3 branded graphics to accompany an X thread campaign. Keeps your thread looking editorial, not amateur.</p>
+      <div class="design-price">$70 <small style="font-size:14px;color:var(--grey)">/ kit</small></div>
+    </div>
+    <div class="design-card reveal">
+      <span class="design-icon">🗂️</span>
+      <div class="design-name">Brand Post Templates</div>
+      <p class="design-desc">Reusable Canva/Figma template set — 5 layouts — for ongoing brand use. Built once, used forever.</p>
+      <div class="design-price">$150 <small style="font-size:14px;color:var(--grey)">/ set</small></div>
+    </div>
+    <div class="design-card reveal">
+      <span class="design-icon">🚀</span>
+      <div class="design-name">Full Campaign Pack</div>
+      <p class="design-desc">Writing + design for a complete campaign. Thread + 3 posts + graphics. Launch-ready in one package.</p>
+      <div class="design-price">$280 <small style="font-size:14px;color:var(--grey)">/ pack</small></div>
+    </div>
+    <div class="design-card reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--black);border-style:dashed;border-color:rgba(201,168,76,0.3);">
+      <span class="design-icon">✦</span>
+      <div class="design-name" style="color:var(--gold)">Custom Brief</div>
+      <p class="design-desc" style="color:var(--grey)">Have something specific in mind? Reach out with your brief and we'll build a custom quote.</p>
+      <a href="#contact" style="margin-top:16px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,0.3);padding:8px 20px;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.08)'" onmouseout="this.style.background='transparent'">Enquire →</a>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section id="positioning">
+  <div class="positioning-wrap">
+    <div class="section-tag reveal" style="justify-content:center;">Why ChrisTalks</div>
+    <p class="pos-quote reveal">
+      "Most writers cannot design. Most designers cannot write.
+      <em>ChrisTalks sits at that intersection</em> — and that's exactly where
+      premium positioning lives."
+    </p>
+    <div class="pos-pillars reveal">
+      <div class="pos-pill">
+        <span class="pos-pill-icon">🌍</span>
+        <div class="pos-pill-label">African Cultural Intelligence</div>
+      </div>
+      <div class="pos-pill">
+        <span class="pos-pill-icon">🖊️</span>
+        <div class="pos-pill-label">Deep Research Writing</div>
+      </div>
+      <div class="pos-pill">
+        <span class="pos-pill-icon">📡</span>
+        <div class="pos-pill-label">Engaged X Audience</div>
+      </div>
+      <div class="pos-pill">
+        <span class="pos-pill-icon">🎨</span>
+        <div class="pos-pill-label">CHRISVISION Design</div>
+      </div>
+      <div class="pos-pill">
+        <span class="pos-pill-icon">🤖</span>
+        <div class="pos-pill-label">AI & Tech Fluency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-label reveal">Ready to Work Together</div>
+    <h2 class="contact-title reveal">Let's build<br/>something <em>worth reading.</em></h2>
+    <p class="contact-body reveal">
+      DM me on X, send an enquiry, or pick a package that fits your brand.
+      Whether you're a Nigerian AI startup or a global tech company — if you need words that move people, let's talk.
+    </p>
+    <div class="contact-actions reveal">
+      <a class="btn-primary" href="https://x.com/ChrisTalks" target="_blank">
+        <span>DM on X →</span>
+      </a>
+      <a class="btn-secondary" href="mailto:hello@christalks.com">Send Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="https://x.com/ChrisTalks" target="_blank">@ChrisTalks on X</a>
+      <a href="#packages">View Packages</a>
+      <a href="#writing">Writing Services</a>
+      <a href="#design">Design Add-Ons</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Chris<span>Talks</span></div>
+  <div class="footer-note">African Lens · Global Mind · Written with Precision &nbsp;|&nbsp; <span>CHRISVISION</span> 2026</div>
+  <div class="footer-note">All prices in <span>USD ($)</span></div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .pkg-tab, .pillar-card, .pkg-card, .design-card, .pos-pill, .stat-box').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('expand'); ring.classList.add('expand'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('expand'); ring.classList.remove('expand'); });
+  });
+
+  // Tab switching
+  function switchTab(panel, el) {
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pkg-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('panel-' + panel).classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Mobile menu
+  function openMobileMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+</script>
+</body>
+</html>
